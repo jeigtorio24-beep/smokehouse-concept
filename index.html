@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Reynaldo's Smoke House · Tagaytay (concept)</title>
+<meta name="description" content="Concept redesign: Reynaldo's Smoke House, a steak-and-smokehouse restaurant on General Emilio Aguinaldo Highway, Kaybagal South, Tagaytay.">
+<meta name="theme-color" content="#100c0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100c0a'/%3E%3Cpath d='M14 40h30a8 8 0 0 0 0-16H14z' fill='%23f3e6cf'/%3E%3Crect x='40' y='10' width='6' height='16' fill='%23f3e6cf'/%3E%3Crect x='8' y='30' width='12' height='14' fill='%23f26b21'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ultra&family=Albert+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/steaks-fire-sm.webp">
+<script>document.documentElement.classList.replace('no-js','js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');</script>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+<style>
+html,body{background:#100c0a;color:#f3e6cf}
+:root{
+  --char:#100c0a; --soot:#17110e; --bark:#2a1b13; --bark-2:#3b2618; --bark-3:#553522;
+  --ember:#f26b21; --ember-2:#ffa43b; --glow:#ffd48a;
+  --cream:#f3e6cf; --cream-2:#e8d6b8; --ink:#1c120c;
+  --c80:rgba(243,230,207,.82); --c60:rgba(243,230,207,.64); --c40:rgba(243,230,207,.42); --c15:rgba(243,230,207,.15); --c08:rgba(243,230,207,.08);
+  --f-d:'Ultra','Rockwell Extra Bold','Rockwell',Georgia,serif;
+  --f-b:'Albert Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --rib:30px; --nav:64px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--rib) + var(--nav) + 8px);-webkit-text-size-adjust:100%}
+.rm{scroll-behavior:auto}
+body{margin:0;font:400 17px/1.6 var(--f-b);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ember-2);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--cream);color:var(--ink);padding:10px 14px;border-radius:8px;font-weight:700}
+.skip:focus{top:40px}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ribbon, progress, nav */
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:90;height:var(--rib);display:flex;align-items:center;justify-content:center;padding:0 12px;background:#0a0706;color:var(--c60);font:500 11.5px/1.2 var(--f-b);letter-spacing:.04em;text-align:center;border-bottom:1px solid var(--c08)}
+.prog{position:fixed;top:var(--rib);left:0;height:2px;width:100%;z-index:91;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--bark-3),var(--ember),var(--glow))}
+.nav{position:fixed;top:var(--rib);left:0;right:0;z-index:80;height:var(--nav);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.is-solid{background:rgba(16,12,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--c08)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand svg{width:38px;height:38px;flex:none}
+.brand b{display:block;font:400 19px/1 var(--f-d);letter-spacing:.01em;color:var(--cream)}
+.brand small{display:block;margin-top:4px;font:700 10px/1 var(--f-b);letter-spacing:.26em;text-transform:uppercase;color:var(--ember-2)}
+.nav__links{display:flex;gap:26px}
+.nav__links a{text-decoration:none;font:600 14px/1 var(--f-b);color:var(--c80);letter-spacing:.02em;padding:8px 0;position:relative}
+.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--ember);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav__links a:hover{color:var(--cream)}.nav__links a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font:700 15px/1 var(--f-b);letter-spacing:.02em;transition:transform .2s var(--ease),background .2s,box-shadow .2s,color .2s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:active{transform:scale(.97)}
+.btn--ember{background:var(--ember);color:#1a0d05;box-shadow:0 0 0 0 rgba(242,107,33,.0),0 10px 30px -10px rgba(242,107,33,.7)}
+.btn--ember:hover{background:var(--ember-2);box-shadow:0 0 0 6px rgba(242,107,33,.16),0 14px 34px -10px rgba(255,164,59,.8)}
+.btn--ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px var(--c40)}
+.btn--ghost:hover{box-shadow:inset 0 0 0 1.5px var(--cream);background:var(--c08)}
+.btn--ink{background:var(--ink);color:var(--cream)}
+.btn--ink:hover{background:#000}
+.btn--sm{min-height:42px;padding:0 18px;font-size:14px}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--c15);background:transparent;cursor:pointer;align-items:center;justify-content:center}
+.burger span{display:block;width:20px;height:2px;background:var(--cream);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--cream);transition:transform .3s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.menu-open .burger span{background:transparent}
+.menu-open .burger span::before{transform:translateY(6px) rotate(45deg)}
+.menu-open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+.sheet{position:fixed;inset:calc(var(--rib) + var(--nav)) 0 0 0;z-index:79;background:rgba(16,12,10,.97);padding:28px 24px;display:flex;flex-direction:column;gap:6px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .3s,visibility .3s}
+.menu-open .sheet{opacity:1;visibility:visible;transform:none}
+.sheet a{font:400 30px/1.25 var(--f-d);text-decoration:none;padding:8px 0;border-bottom:1px solid var(--c08)}
+.sheet .btn{margin-top:18px;font:700 16px/1 var(--f-b)}
+
+/* ===== PIT (showpiece) ===== */
+.pit{position:relative;height:255vh;background:radial-gradient(120% 70% at 70% 80%,#2a1810 0%,#130d0a 55%,#0c0908 100%)}
+.pit__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pit__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+.is-3d .pit__canvas{opacity:1}
+.pit__poster{position:absolute;right:-2%;bottom:4%;width:min(64vw,900px);height:auto;transition:opacity .8s}
+.is-3d .pit__poster{opacity:0;pointer-events:none}
+.pit__dusk{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(28,22,30,.55) 0%,rgba(16,12,10,0) 28%),
+  linear-gradient(90deg,rgba(12,9,8,.86) 0%,rgba(12,9,8,.5) 32%,rgba(12,9,8,0) 55%),
+  linear-gradient(0deg,rgba(12,9,8,.9) 0%,rgba(12,9,8,0) 22%)}
+.pit__copy{position:absolute;left:0;right:0;top:calc(var(--rib) + var(--nav) + 4vh);z-index:5}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12px/1.2 var(--f-b);letter-spacing:.26em;text-transform:uppercase;color:var(--ember-2)}
+.eyebrow::before{content:"";width:26px;height:2px;background:currentColor}
+.h1{margin:18px 0 0;font:400 clamp(58px,9.4vw,150px)/.86 var(--f-d);letter-spacing:-.01em;color:var(--cream);text-shadow:0 2px 40px rgba(0,0,0,.5)}
+.h1 .amp{display:block;font-size:.5em;line-height:1.1;color:var(--ember);margin:.02em 0 .02em .08em;letter-spacing:0}
+.h1 .w{display:block}
+.pit__lede .short,.pit__cta .sm{display:none}
+.pit__lede{max-width:430px;margin:22px 0 0;font-size:18px;line-height:1.55;color:var(--c80)}
+.pit__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.pit__facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:0;list-style:none;font:600 12.5px/1.3 var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--c60)}
+.pit__facts li{display:flex;align-items:center;gap:8px}
+.pit__facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember)}
+/* load choreography */
+.js .rise{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.js.loaded .rise{opacity:1;transform:none}
+.js.loaded .rise:nth-child(2){transition-delay:.1s}.js.loaded .rise:nth-child(3){transition-delay:.2s}.js.loaded .rise:nth-child(4){transition-delay:.3s}.js.loaded .rise:nth-child(5){transition-delay:.4s}
+/* chapters */
+.chap{position:absolute;right:max(24px,calc((100vw - 1240px)/2));bottom:7vh;z-index:6;width:340px;padding:20px 22px 18px;border-radius:18px;background:rgba(20,14,11,.62);border:1px solid var(--c15);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chap__label{display:flex;justify-content:space-between;align-items:center;font:700 11px/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--c60)}
+.chap__label em{font-style:normal;color:var(--ember-2)}
+.chap__list{list-style:none;margin:14px 0 0;padding:0;position:relative;min-height:112px}
+.chap__item{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s var(--ease)}
+.chap__item.on{opacity:1;transform:none}
+.chap__item b{display:block;font:400 25px/1.05 var(--f-d);color:var(--cream)}
+.chap__item p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:var(--c80)}
+.chap__dots{display:flex;gap:6px;margin-top:14px}
+.chap__dots button{flex:1;height:30px;border:0;background:none;cursor:pointer;padding:0;position:relative}
+.chap__dots button::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;border-radius:3px;background:var(--c15);transition:background .3s}
+.chap__dots button.on::before{background:var(--ember)}
+.pit__tag{position:absolute;left:max(24px,calc((100vw - 1240px)/2));bottom:3.4vh;z-index:6;font:600 11px/1.3 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--c40)}
+.scrollcue{position:absolute;left:50%;bottom:3vh;z-index:6;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font:700 10.5px/1 var(--f-b);letter-spacing:.28em;text-transform:uppercase;color:var(--c60);transition:opacity .4s}
+.scrollcue i{width:1.5px;height:34px;background:linear-gradient(var(--ember),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* heat gauge (scroll cue) */
+.gauge{position:fixed;right:22px;bottom:22px;z-index:70;width:74px;height:74px;border-radius:50%;background:rgba(16,12,10,.78);border:1px solid var(--c15);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;text-decoration:none}
+.gauge.on{opacity:1;transform:none}
+.gauge svg{width:62px;height:62px}
+.gauge .needle{transform-origin:31px 34px;transition:transform .25s linear}
+
+/* ===== sections ===== */
+.sec{position:relative;padding:clamp(84px,11vw,150px) 0;overflow:hidden}
+.veil{display:none}
+.js:not(.rm) .veil{display:block;position:absolute;left:-10%;right:-10%;top:-2%;height:85%;z-index:4;pointer-events:none;opacity:1;will-change:opacity,transform;background-repeat:repeat;background-size:700px auto;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%)}
+.h2{margin:14px 0 0;font:400 clamp(40px,5.6vw,84px)/.95 var(--f-d);letter-spacing:-.005em}
+.h2 em{font-style:normal;color:var(--ember)}
+.lead{font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:var(--c80);max-width:560px}
+.cap{font:600 11px/1.2 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--c60)}
+
+/* what's on the fire */
+.fire{background:linear-gradient(180deg,#0c0908 0%,var(--soot) 100%)}
+.fire__head{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
+.fire__grid{display:grid;grid-template-columns:1.25fr .75fr;grid-template-rows:auto auto;gap:22px;margin-top:64px}
+.plate{position:relative;border-radius:22px;overflow:hidden;background:var(--bark);isolation:isolate}
+.plate img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.plate:hover img{transform:scale(1.04)}
+.plate::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,9,8,.92) 0%,rgba(12,9,8,.15) 55%,rgba(12,9,8,0) 100%);z-index:1}
+.plate__txt{position:absolute;left:28px;right:28px;bottom:24px;z-index:2}
+.plate__n{font:400 15px/1 var(--f-d);color:var(--ember-2)}
+.plate__t{margin:8px 0 0;font:400 clamp(30px,3vw,46px)/1 var(--f-d)}
+.plate__p{margin:10px 0 0;color:var(--c80);font-size:15.5px;max-width:420px}
+.plate .cap{position:absolute;top:16px;right:16px;z-index:2;background:rgba(12,9,8,.6);padding:6px 10px;border-radius:999px;font-size:10px;letter-spacing:.1em;text-transform:none;color:var(--c80)}
+.plate--a{grid-row:1/3;min-height:640px}
+.plate--b{min-height:309px}
+.plate--c{min-height:309px;background:linear-gradient(150deg,var(--bark-2),#1a110c);display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.plate--c::after{display:none}
+.plate--c .plate__txt{position:static}
+.flags{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.flag{padding:8px 14px;border-radius:999px;border:1px solid var(--c15);font:700 12.5px/1 var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:var(--cream)}
+.flag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ember);margin-right:8px;vertical-align:1px}
+.plate--c svg.knot{position:absolute;right:-30px;top:-30px;width:220px;height:220px;opacity:.5}
+
+/* menu board */
+.board-sec{background:
+  radial-gradient(80% 60% at 50% 0%,rgba(242,107,33,.12),transparent 60%),
+  linear-gradient(180deg,var(--soot),#120d0a)}
+.board-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.board{margin-top:54px;position:relative;border-radius:10px;padding:clamp(22px,4vw,56px);
+  background:
+   linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 12%,rgba(0,0,0,0) 88%,rgba(0,0,0,.3)),
+   repeating-linear-gradient(180deg,#3a2517 0 2px,#2f1d12 2px 4px,#352115 4px 7px,#2b1a10 7px 9px),
+   #301e13;
+  background-size:100% 100%,100% 9px;
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,220,180,.06),inset 0 0 120px rgba(0,0,0,.55)}
+.board::before{content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 118px,rgba(0,0,0,.55) 118px 120px,rgba(255,220,180,.06) 120px 121px)}
+.board__bolts span{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8a7462,#2b1f17);box-shadow:0 1px 2px #000}
+.tabs{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+.tab{min-height:48px;padding:0 20px;border-radius:10px;border:0;cursor:pointer;background:rgba(243,230,207,.08);color:var(--c80);font:700 14px/1 var(--f-b);letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--c15);transition:background .25s,color .25s,box-shadow .25s}
+.tab:hover{color:var(--cream);box-shadow:inset 0 0 0 1px var(--c40)}
+.tab[aria-selected=true]{background:var(--cream);color:var(--ink);box-shadow:0 6px 24px -8px rgba(255,212,138,.5)}
+.panel{position:relative;margin-top:34px}
+.panel[hidden]{display:none}
+.panel__title{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.panel__title h3{margin:0;font:400 clamp(34px,4.4vw,64px)/1 var(--f-d);color:var(--cream);text-shadow:0 0 30px rgba(255,164,59,.25)}
+.panel__title span{font:600 13px/1.3 var(--f-b);color:var(--ember-2);letter-spacing:.14em;text-transform:uppercase}
+.slots{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.slot{display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:baseline;padding:20px 0;border-bottom:1px dashed rgba(243,230,207,.2)}
+.slot__no{grid-row:1/3;font:400 15px/1 var(--f-d);color:var(--ember-2);padding-top:6px}
+.slot__name{font:700 19px/1.25 var(--f-b);color:var(--cream);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.slot__name small{font:800 10px/1 var(--f-b);letter-spacing:.16em;text-transform:uppercase;padding:5px 8px;border-radius:5px;background:rgba(242,107,33,.18);color:var(--ember-2)}
+.slot__desc{grid-column:2;font-size:14.5px;color:var(--c60);font-style:italic}
+.slot__dot{grid-row:1/3;grid-column:3;align-self:center;width:10px;height:10px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px var(--ember)}
+.board__foot{position:relative;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;margin-top:32px;padding-top:22px;border-top:1px solid rgba(243,230,207,.14)}
+.board__foot p{margin:0;font-size:14.5px;color:var(--c60);max-width:560px}
+
+/* reserve (cream section) */
+.reserve{background:var(--cream);color:var(--ink)}
+.reserve .eyebrow{color:#b44a12}
+.reserve .lead{color:rgba(28,18,12,.78)}
+.reserve .h2 em{color:#c4500f}
+.res__grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start;margin-top:12px}
+.quote{margin:34px 0 0;padding:24px 26px;border-radius:16px;background:#ead9bb;border-left:5px solid var(--ember)}
+.quote p{margin:0;font:600 17px/1.5 var(--f-b)}
+.quote cite{display:block;margin-top:10px;font:700 11px/1.2 var(--f-b);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:rgba(28,18,12,.6)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
+.duo-wrap .copyrow{margin-top:14px}
+.ticket{position:relative;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:16px;padding:18px 20px;border-radius:16px;background:var(--ink);color:var(--cream);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s}
+.ticket:hover{transform:translateY(-3px);box-shadow:0 18px 34px -16px rgba(28,18,12,.7)}
+.ticket:active{transform:scale(.98)}
+.ticket--b{background:#3b2618}
+.ticket__ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--ember);color:#1a0d05}
+.ticket--b .ticket__ic{background:var(--glow)}
+.ticket__ic svg{width:26px;height:26px}
+.ticket b{display:block;font:400 22px/1.05 var(--f-d)}
+.ticket__num{display:block;margin-top:6px;font:700 15px/1.2 var(--f-b);letter-spacing:.04em;color:var(--ember-2)}
+.ticket--b .ticket__num{color:var(--glow)}
+.ticket i{font-style:normal;font:700 11px/1 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--c60)}
+.copyrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cp{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(28,18,12,.25);background:transparent;cursor:pointer;font:700 13px/1 var(--f-b);color:var(--ink);transition:background .2s,border-color .2s}
+.cp:hover{border-color:var(--ink)}
+.cp.ok{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.dark .cp{border-color:var(--c40);color:var(--cream)}
+.dark .cp:hover{border-color:var(--cream)}
+.dark .cp.ok{background:var(--cream);color:var(--ink)}
+
+/* helper */
+.helper{position:relative;border-radius:24px;background:#fffaf0;box-shadow:0 30px 60px -30px rgba(60,30,10,.45),0 0 0 1px rgba(28,18,12,.08);padding:clamp(22px,3vw,36px)}
+.helper__top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.helper__top h3{margin:0;font:400 28px/1 var(--f-d)}
+.steps{display:flex;gap:6px;flex:none}
+.steps span{width:30px;height:5px;border-radius:5px;background:rgba(28,18,12,.14);transition:background .3s}
+.steps span.on{background:var(--ember)}
+.hpane{margin-top:22px}
+.hpane[hidden]{display:none}
+.hq{margin:0 0 14px;font:700 19px/1.3 var(--f-b)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-height:48px;padding:0 18px;border-radius:12px;border:1.5px solid rgba(28,18,12,.2);background:#fff;cursor:pointer;font:600 15.5px/1 var(--f-b);color:var(--ink);transition:border-color .2s,background .2s,transform .15s}
+.opt:hover{border-color:var(--ink)}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.opt small{display:block;font-weight:500;font-size:12px;opacity:.7;margin-top:3px}
+.opt--tall{min-height:64px;text-align:left;padding:10px 18px}
+.size{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.stepper{display:flex;align-items:center;border-radius:14px;border:1.5px solid rgba(28,18,12,.2);background:#fff;overflow:hidden}
+.stepper button{width:56px;height:56px;border:0;background:none;cursor:pointer;font:700 24px/1 var(--f-b);color:var(--ink)}
+.stepper button:hover{background:#f4ead8}
+.stepper output{min-width:84px;text-align:center;font:400 30px/1 var(--f-d)}
+.chairs{display:flex;flex-wrap:wrap;gap:4px;max-width:260px}
+.chairs i{width:12px;height:12px;border-radius:3px;background:var(--ember);opacity:.9}
+.hnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.hnav .btn[disabled]{opacity:.35;pointer-events:none}
+.msg{margin:0;padding:18px 20px;border-radius:14px;background:#f4ead8;border:1px dashed rgba(28,18,12,.25);font:500 14.5px/1.55 ui-monospace,'SF Mono',Menlo,Consolas,monospace;white-space:pre-wrap;color:var(--ink);max-height:300px;overflow:auto}
+.hacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hnote{margin:14px 0 0;font-size:13px;color:rgba(28,18,12,.62)}
+.hsum{margin:0 0 12px;font:700 13px/1.3 var(--f-b);letter-spacing:.1em;text-transform:uppercase;color:#b44a12}
+
+/* gallery */
+.gal-sec{background:linear-gradient(180deg,#120d0a,#0e0a08)}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:14px;margin-top:54px}
+.gal button{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--bark)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .4s}
+.gal button:hover img{transform:scale(1.05);filter:brightness(1.08)}
+.gal button span{position:absolute;left:12px;bottom:12px;padding:5px 9px;border-radius:999px;background:rgba(12,9,8,.65);font:600 10.5px/1 var(--f-b);color:var(--c80)}
+.g1{grid-column:1/7;grid-row:span 3}.g2{grid-column:7/10;grid-row:span 2}.g3{grid-column:10/13;grid-row:span 2}.g4{grid-column:7/11;grid-row:span 2}.g5{grid-column:11/13;grid-row:span 2}
+.g6{grid-column:1/7;grid-row:span 1}
+.g6__in em{font-style:normal;color:var(--ember)}.g6__in small{display:block;margin-top:8px;font:700 11px/1 var(--f-b);letter-spacing:.24em;text-transform:uppercase;color:var(--c60)}
+.g6{border-radius:16px;cursor:default!important;background:linear-gradient(120deg,var(--bark-2),var(--bark))!important;display:flex;align-items:center;padding:0 26px!important;font:400 clamp(20px,2vw,28px)/1.1 var(--f-d);color:var(--cream);text-align:left}
+.lb{position:fixed;inset:0;z-index:120;background:rgba(8,6,5,.94);display:none;align-items:center;justify-content:center;padding:60px 16px 30px}
+.lb.is-open{display:flex}
+.lb figure{margin:0;max-width:min(1100px,100%);text-align:center}
+.lb img{max-height:76vh;width:auto;margin:0 auto;border-radius:12px}
+.lb figcaption{margin-top:14px;font-size:14px;color:var(--c80)}
+.lb__btn{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid var(--c40);background:rgba(16,12,10,.7);cursor:pointer;display:grid;place-items:center;color:var(--cream)}
+.lb__btn:hover{background:var(--ember);color:#1a0d05;border-color:var(--ember)}
+.lb__btn svg{width:22px;height:22px}
+.lb__close{top:18px;right:18px}.lb__prev{left:18px;top:50%;transform:translateY(-50%)}.lb__next{right:18px;top:50%;transform:translateY(-50%)}
+.lb__count{position:absolute;top:30px;left:24px;font:700 12px/1 var(--f-b);letter-spacing:.2em;color:var(--c60)}
+
+/* visit */
+.visit{background:radial-gradient(90% 70% at 20% 100%,rgba(242,107,33,.14),transparent 60%),#0f0b09}
+.visit__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;margin-top:48px;align-items:stretch}
+.addr{border-radius:22px;padding:30px;background:var(--bark);border:1px solid var(--c08);display:flex;flex-direction:column}
+.addr address{font-style:normal;font:400 clamp(24px,2.3vw,32px)/1.15 var(--f-d);color:var(--cream)}
+.addr p{color:var(--c60);font-size:15px}
+.addr .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
+.sign{margin-top:22px;border-radius:14px;overflow:hidden}
+.sign svg{width:100%;height:auto;display:block}
+.map{position:relative;border-radius:22px;overflow:hidden;min-height:440px;background:#1a120d;border:1px solid var(--c08)}
+.map__ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
+.map__ph svg.grid{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.map__ph > *:not(.grid){position:relative}
+.map__ph p{margin:0;color:var(--c60);font-size:14px;max-width:340px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.3) contrast(1.05)}
+
+/* faq */
+.faq{background:#0e0a08}
+.faq__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.faq details{border-bottom:1px solid var(--c15)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:700 19px/1.35 var(--f-b)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--c40);position:relative;transition:transform .3s,background .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--cream);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.faq details[open] summary i{background:var(--ember);border-color:var(--ember)}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq summary:hover{color:var(--ember-2)}
+.faq .ans{padding:0 0 22px;color:var(--c80);max-width:640px}
+.faq .ans a{color:var(--ember-2)}
+
+/* contact */
+.contact{background:linear-gradient(180deg,#0e0a08,#1b120d);padding-bottom:clamp(70px,9vw,120px)}
+.contact__big{font:400 clamp(44px,7.4vw,118px)/.9 var(--f-d);margin:16px 0 0}
+.contact__big em{font-style:normal;color:var(--ember)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:16px;margin-top:48px}
+.ccard{border-radius:20px;padding:24px;background:rgba(243,230,207,.05);border:1px solid var(--c15);display:flex;flex-direction:column;gap:6px}
+.ccard .cap{color:var(--ember-2)}
+.ccard a.v{font:700 clamp(17px,1.6vw,22px)/1.3 var(--f-b);text-decoration:none;overflow-wrap:anywhere}
+.ccard a.v:hover{color:var(--ember-2)}
+.ccard .copyrow{margin-top:auto;padding-top:12px}
+
+footer{background:#080605;color:var(--c60);padding:54px 0 120px;border-top:1px solid var(--c08)}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+.foot nav a{text-decoration:none;font-size:14px}
+.foot nav a:hover{color:var(--cream)}
+.foot__legal{margin-top:30px;padding-top:22px;border-top:1px solid var(--c08);display:flex;flex-direction:column;gap:6px;font-size:13px}
+.foot__legal strong{color:var(--c80)}
+
+/* phone call bar */
+.cbar{display:none}
+
+/* nojs */
+.nojs-only{display:none}
+.no-js .nojs-only{display:block}
+.no-js .js-only{display:none!important}
+.no-js .pit{height:auto}
+.no-js .pit__stage{position:relative;height:auto;min-height:100vh}
+.no-js .chap__item{position:static;opacity:1;transform:none;margin-bottom:14px}
+.no-js .chap__list{min-height:0}
+.no-js .scrollcue,.no-js .chap__dots{display:none}
+.rm .pit{height:auto}
+.rm .pit__stage{position:relative;height:auto;min-height:100vh}
+.rm .chap__item{position:static;opacity:1;transform:none;margin-bottom:14px}
+.rm .chap__list{min-height:0}
+.rm .scrollcue,.rm .chap__dots{display:none}
+.rm .pit__canvas{display:none}
+.rm *{transition-duration:.01ms!important;animation:none!important}
+.rm .rise{opacity:1!important;transform:none!important}
+
+@media (max-width:1060px){
+  .nav__links{display:none}
+  .burger{display:inline-flex}
+  .nav .btn--call{display:none}
+  .fire__head,.res__grid,.visit__grid,.faq__grid{grid-template-columns:1fr;gap:30px}
+  .slots{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  :root{--nav:58px}
+  .wrap{width:calc(100% - 32px)}
+  .ribbon{font-size:10.5px;letter-spacing:.02em}
+  .brand b{font-size:17px}
+  .pit{height:235vh}
+  .pit__copy{top:calc(var(--rib) + var(--nav) + 16px)}
+  .h1{font-size:clamp(46px,13.6vw,66px);margin-top:0}
+  .pit__lede{font-size:15px;margin-top:12px;max-width:300px}
+  .pit__lede .long,.pit__cta .lg{display:none}.pit__lede .short,.pit__cta .sm{display:inline}
+  .eyebrow{font-size:11px;letter-spacing:.2em}
+  .pit .eyebrow{display:none}
+  .pit__cta{flex-wrap:nowrap;gap:8px}
+  .pit__cta .btn svg{width:16px;height:16px}
+  .h1 .amp{display:inline;font-size:.6em;margin:0 .1em}
+  .h1 .w{display:inline}
+  .h1{line-height:.95}
+  .pit__facts{display:none}
+  .pit__cta{margin-top:18px}
+  .pit__cta .btn{min-height:46px;padding:0 18px;font-size:14px}
+  .pit__dusk{background:linear-gradient(180deg,rgba(12,9,8,.88) 0%,rgba(12,9,8,.55) 38%,rgba(12,9,8,0) 58%),linear-gradient(0deg,rgba(12,9,8,.95) 0%,rgba(12,9,8,0) 30%)}
+  .pit__poster{width:120vw;right:-10vw;bottom:13vh}
+  .chap{left:16px;right:16px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom));padding:12px 16px 4px}
+  .chap__list{min-height:28px;margin-top:8px}
+  .chap__dots{margin-top:4px}
+  .chap__item p{display:none}
+  .chap__item b{font-size:21px}
+  .pit__tag{display:none}
+  .scrollcue{display:none}
+  .gauge{display:none}
+  .fire__grid{grid-template-columns:1fr;margin-top:40px}
+  .plate--a{grid-row:auto;min-height:440px}
+  .plate--b{min-height:300px}
+  .board::before{display:none}
+  .tabs{gap:8px}
+  .tab{padding:0 14px;font-size:12.5px;min-height:44px;flex:1 1 calc(50% - 8px)}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:130px;gap:10px}
+  .g1{grid-column:1/3;grid-row:span 2}.g2,.g3,.g4,.g5{grid-column:auto;grid-row:span 2}
+  .g6{grid-column:1/3;padding:18px!important}
+  .lb__prev,.lb__next{top:auto;bottom:22px;transform:none}
+  .map{min-height:360px}
+  .cgrid{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr;margin-top:32px}
+  .ticket{grid-template-columns:48px 1fr;padding:16px}
+  .ticket__ic{width:48px;height:48px}
+  .ticket i{display:none}
+  .ticket b{font-size:19px}
+  .cbar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:85;background:rgba(12,9,8,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--c15);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .cbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;border-radius:12px;text-decoration:none;font:700 12px/1 var(--f-b);letter-spacing:.04em;color:var(--cream);background:rgba(243,230,207,.07)}
+  .cbar a svg{width:20px;height:20px}
+  .cbar a.hot{background:var(--ember);color:#1a0d05}
+  footer{padding-bottom:110px}
+}
+@media (max-width:760px){
+  .no-js .pit__stage,.rm .pit__stage{display:flex;flex-direction:column}
+  .no-js .pit__copy,.rm .pit__copy{order:0}.no-js .pit__poster,.rm .pit__poster{order:1}.no-js .chap,.rm .chap{order:2}.no-js .pit__tag,.rm .pit__tag{order:3}
+  .no-js .pit__copy,.rm .pit__copy{position:relative;top:auto;padding-top:calc(var(--rib) + var(--nav) + 18px)}
+  .no-js .pit__poster,.rm .pit__poster{position:relative;right:auto;bottom:auto;display:block;width:108%;margin:10px -4% 0}
+  .no-js .chap,.rm .chap{position:relative;left:auto;right:auto;bottom:auto;margin:0 16px 40px;padding:16px}
+  .no-js .chap__item p,.rm .chap__item p{display:block}
+  .no-js .pit__dusk,.rm .pit__dusk{display:none}
+}
+@media (max-width:380px){
+  .h1{font-size:48px}
+  .pit__cta .btn{padding:0 14px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M22 6l-10 7L2 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8h18M6 8v12M18 8v12M8 4h8M3 14h4M17 14h4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M10 26h17a5.5 5.5 0 0 0 0-11H10z" fill="currentColor"/><rect x="24" y="6" width="4" height="10" fill="currentColor"/><rect x="5.5" y="19" width="7" height="9" rx="1" fill="#f26b21"/></symbol>
+</svg>
+
+<div class="ribbon" role="note">Concept redesign by Jeig Torio · not the business's official website</div>
+<div class="prog js-only" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Reynaldo's Smoke House, back to top">
+      <svg aria-hidden="true" style="color:#f3e6cf"><use href="#i-mark"/></svg>
+      <span><b>REYNALDO'S</b><small>Smoke House · Tagaytay</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#fire">On the fire</a>
+      <a href="#menu">Menu board</a>
+      <a href="#reserve">Reserve</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Find us</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--ember btn--sm btn--call" href="tel:+63464132748"><svg><use href="#i-phone"/></svg>Call to reserve</a>
+    <button class="burger js-only" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
+  </div>
+</header>
+<div class="sheet js-only" id="sheet" aria-label="Menu">
+  <a href="#fire">On the fire</a><a href="#menu">Menu board</a><a href="#reserve">Reserve a table</a><a href="#gallery">Gallery</a><a href="#visit">Find us</a><a href="#faq">FAQ</a>
+  <a class="btn btn--ember" href="tel:+63464132748"><svg><use href="#i-phone"/></svg>Call (046) 413-2748</a>
+</div>
+
+<main id="main">
+<!-- ===== THE PIT ===== -->
+<section class="pit" id="top" aria-label="Reynaldo's Smoke House">
+  <div class="pit__stage">
+    <svg class="pit__poster" viewBox="0 0 900 600" role="img" aria-label="Illustration of an offset smoker with smoke rising from its chimney and a glowing firebox">
+      <defs>
+        <radialGradient id="pg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff8a2a" stop-opacity=".75"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="pm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a31"/><stop offset=".45" stop-color="#1d1714"/><stop offset="1" stop-color="#0d0a09"/></linearGradient>
+        <filter id="pb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+      </defs>
+      <ellipse cx="300" cy="520" rx="300" ry="50" fill="url(#pg)"/>
+      <g filter="url(#pb)" fill="#cbbfae" opacity=".42"><circle cx="702" cy="140" r="34"/><circle cx="728" cy="96" r="44"/><circle cx="770" cy="52" r="56"/><circle cx="830" cy="16" r="66"/></g>
+      <rect x="690" y="150" width="26" height="160" rx="3" fill="url(#pm)"/><rect x="684" y="146" width="38" height="10" rx="2" fill="#2b221d"/>
+      <rect x="250" y="250" width="530" height="190" rx="95" fill="url(#pm)"/>
+      <path d="M260 330h510" stroke="#5e4a3d" stroke-width="3"/>
+      <rect x="430" y="300" width="160" height="10" rx="5" fill="#8f7c6b"/>
+      <circle cx="660" cy="290" r="15" fill="#e8dcc6" stroke="#2b221d" stroke-width="5"/>
+      <rect x="90" y="300" width="190" height="170" rx="8" fill="url(#pm)"/>
+      <rect x="112" y="330" width="146" height="112" rx="5" fill="#141010" stroke="#3a2e27" stroke-width="3"/>
+      <rect x="128" y="414" width="114" height="16" rx="3" fill="#ff7a22"/>
+      <rect x="128" y="414" width="114" height="16" rx="3" fill="#ffd48a" opacity=".5"/>
+      <g stroke="#1a1412" stroke-width="12" stroke-linecap="round"><path d="M300 440v120M740 440v120M120 470v90"/></g>
+      <circle cx="740" cy="560" r="26" fill="#1a1412" stroke="#3a2e27" stroke-width="6"/>
+      <rect x="290" y="500" width="460" height="10" rx="3" fill="#1d1714"/>
+      <g fill="#ffb24a"><circle cx="150" cy="300" r="2.5"/><circle cx="190" cy="270" r="2"/><circle cx="170" cy="240" r="1.6"/><circle cx="214" cy="226" r="1.8"/></g>
+    </svg>
+    <canvas class="pit__canvas js-only" id="pit3d" aria-hidden="true"></canvas>
+    <div class="pit__dusk" aria-hidden="true"></div>
+
+    <div class="pit__copy">
+      <div class="wrap">
+        <p class="eyebrow rise">Steaks &amp; smoked meats · Tagaytay</p>
+        <h1 class="h1 rise"><span class="w">Low</span><span class="amp">&amp;</span><span class="w">slow.</span></h1>
+        <p class="pit__lede rise"><span class="long">Reynaldo's Smoke House: smoked meats, steaks, and western and Filipino dishes on General Emilio Aguinaldo Highway, Kaybagal South. Dine in, reserve a table, or call ahead with your order.</span><span class="short">Smoked meats and steaks on the Aguinaldo Highway, Tagaytay. Dine in, reserve, or order ahead.</span></p>
+        <div class="pit__cta rise">
+          <a class="btn btn--ember" href="tel:+63464132748"><svg><use href="#i-phone"/></svg>Call to reserve</a>
+          <a class="btn btn--ghost" href="tel:+639171821260"><svg><use href="#i-bag"/></svg><span class="lg">Order ahead by phone</span><span class="sm">Order ahead</span></a>
+        </div>
+        <ul class="pit__facts rise" aria-label="At a glance"><li>Dine-in</li><li>Reservations</li><li>Orders by phone</li></ul>
+      </div>
+    </div>
+
+    <div class="chap" aria-live="polite">
+      <div class="chap__label"><span>How a smoker works</span><em>Illustration</em></div>
+      <ol class="chap__list">
+        <li class="chap__item on" data-i="0"><b>Fire in the box</b><p>The fire burns in a firebox off to one side, away from the meat.</p></li>
+        <li class="chap__item" data-i="1"><b>Smoke through the chamber</b><p>Heat and smoke drift sideways through the long chamber, around the meat.</p></li>
+        <li class="chap__item" data-i="2"><b>Out of the stack</b><p>The smoke leaves by the chimney. The coals keep glowing. Low and slow.</p></li>
+      </ol>
+      <div class="chap__dots js-only" role="group" aria-label="Jump to a step">
+        <button type="button" class="on" data-go="0" aria-label="Step 1: Fire in the box"></button>
+        <button type="button" data-go="1" aria-label="Step 2: Smoke through the chamber"></button>
+        <button type="button" data-go="2" aria-label="Step 3: Out of the stack"></button>
+      </div>
+    </div>
+    <p class="pit__tag">Illustration of an offset smoker · not the restaurant's own pit</p>
+    <div class="scrollcue js-only" aria-hidden="true">Scroll<i></i></div>
+  </div>
+</section>
+
+<!-- ===== ON THE FIRE ===== -->
+<section class="sec fire" id="fire">
+  <div class="veil" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="fire__head">
+      <div>
+        <p class="eyebrow">What's on the fire</p>
+        <h2 class="h2">Smoke, steak, and <em>both sides</em> of the menu.</h2>
+      </div>
+      <p class="lead">A steak-and-smokehouse restaurant in Tagaytay. Smoked meats and steaks share the menu with western and Filipino dishes. Come in and sit down, or call ahead.</p>
+    </div>
+    <div class="fire__grid">
+      <article class="plate plate--a">
+        <img src="assets/steaks-fire.webp" srcset="assets/steaks-fire-sm.webp 720w, assets/steaks-fire.webp 1400w" sizes="(max-width:760px) 100vw, 62vw" alt="Concept photo: thick steaks on an iron grill over glowing coals" width="1400" height="1120" loading="lazy">
+        <span class="cap">Concept photo.</span>
+        <div class="plate__txt">
+          <span class="plate__n">01</span>
+          <h3 class="plate__t">Steaks</h3>
+          <p class="plate__p">Steaks are on the menu. Ask us what's on today when you call.</p>
+        </div>
+      </article>
+      <article class="plate plate--b">
+        <img src="assets/brisket-board.webp" alt="Concept photo: smoked meat being sliced on a wooden board" width="1100" height="688" loading="lazy">
+        <span class="cap">Concept photo.</span>
+        <div class="plate__txt">
+          <span class="plate__n">02</span>
+          <h3 class="plate__t">Smoked meats</h3>
+        </div>
+      </article>
+      <article class="plate plate--c">
+        <svg class="knot" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#f26b21" stroke-opacity=".35"><circle cx="100" cy="100" r="20"/><circle cx="100" cy="100" r="38"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="98"/></g></svg>
+        <div class="plate__txt">
+          <span class="plate__n">03</span>
+          <h3 class="plate__t">Western &amp; Filipino</h3>
+          <p class="plate__p">Two cuisines on one menu.</p>
+          <div class="flags"><span class="flag"><i></i>Western</span><span class="flag"><i></i>Filipino</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU BOARD ===== -->
+<section class="sec board-sec" id="menu">
+  <div class="veil" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="board-head">
+      <div>
+        <p class="eyebrow">The menu board</p>
+        <h2 class="h2">Chalk it up.<br><em>Change it any day.</em></h2>
+      </div>
+      <p class="lead">One board for the whole menu, in four sections. Call us for today's menu.</p>
+    </div>
+
+    <div class="board" id="board">
+      <div class="board__bolts" aria-hidden="true"><span style="left:14px;top:14px"></span><span style="right:14px;top:14px"></span><span style="left:14px;bottom:14px"></span><span style="right:14px;bottom:14px"></span></div>
+      <div class="tabs" role="tablist" aria-label="Menu sections">
+        <button class="tab" role="tab" id="t-smoke" aria-controls="p-smoke" aria-selected="true">Smoked meats</button>
+        <button class="tab" role="tab" id="t-steak" aria-controls="p-steak" aria-selected="false" tabindex="-1">Steaks</button>
+        <button class="tab" role="tab" id="t-west" aria-controls="p-west" aria-selected="false" tabindex="-1">Western</button>
+        <button class="tab" role="tab" id="t-fil" aria-controls="p-fil" aria-selected="false" tabindex="-1">Filipino</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-smoke" aria-labelledby="t-smoke" tabindex="0">
+        <div class="panel__title"><h3>Smoked meats</h3><span>Sample layout</span></div>
+        <ul class="slots">
+          <li class="slot"><span class="slot__no">01</span><span class="slot__name">Dish name <small>Sample</small></span><span class="slot__desc">One line about the dish, in the restaurant's own words.</span><i class="slot__dot" aria-hidden="true"></i></li>
+          <li class="slot"><span class="slot__no">02</span><span class="slot__name">Dish name <small>Sample</small></span><span class="slot__desc">One line about the dish, in the restaurant's own words.</span><i class="slot__dot" aria-hidden="true"></i></li>
+          <li class="slot"><span class="slot__no">03</span><span class="slot__name">Dish name <small>Sample</small></span><span class="slot__desc">One line about the dish, in the restaurant's own words.</span><i class="slot__dot" aria-hidden="true"></i></li>
+          <li class="slot"><span class="slot__no">04</span><span class="slot__name">Dish name <small>Sample</small></span><span class="slot__desc">One line about the dish, in the restaurant's own words.</span><i class="slot__dot" aria-hidden="true"></i></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-steak" aria-labelledby="t-steak" tabindex="0" hidden>
+        <div class="panel__title"><h3>Steaks</h3><span>Sample layout</span></div>
+        <ul class="slots">
+          <li class="slot"><span class="slot__no">01</span><span class="slot__name">Steak name <small>Sample</small></span><span class="slot__desc">Cut and serving notes, from the restaurant's menu.</span><i class="slot__dot" aria-hidden="true"></i></li>
+          <li class="slot"><span class="slot__no">02</span><span class="slot__name">Steak name <small>Sample</small></span><span class="slot__desc">Cut and serving notes, from the restaurant's menu.</span><i class="slot__dot" aria-hidden="true"></i></li>
+          <li class="slot"><span class="slot__no">03</span><span class="slot__name">Steak name <small>Sample</small></span><span class="slot__desc">Cut and serving notes, from the restaurant's menu.</span><i class="slot__dot" aria-hidden="true"></i></li>
+          <li class="slot"><span class="slot__no">04</span><span class="slot__name">Steak name <small>Sample</small></span><span class="slot__desc">Cut and serving notes, from the restaurant's menu.</span><i class="slot__dot" aria-hidden="true"></i></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-west" aria-labelledby="t-west" tabindex="0" hidden>
+        <div class="panel__title"><h3>Western</h3><span>Sample layout</span></div>
+        <ul class="slots">
+          <li class="slot"><span class="slot__no">01</span><span class="slot__name">Dish name <small>Sample</small></span><span class="slot__desc">One line about the dish, in the restaurant's own words.</span><i class="slot__dot" aria-hidden="true"></i></li>
+          <li class="slot"><span class="slot__no">02</span><span class="slot__name">Dish name <small>Sample</small></span><span class="slot__desc">One line about the dish, in the restaurant's own words.</span><i class="slot__dot" aria-hidden="true"></i></li>
+          <li class="slot"><span class="slot__no">03</span><span class="slot__name">Dish name <small>Sample</small></span><span class="slot__desc">One line about the dish, in the restaurant's own words.</span><i class="slot__dot" aria-hidden="true"></i></li>
+          <li class="slot"><span class="slot__no">04</span><span class="slot__name">Dish name <small>Sample</small></span><span class="slot__desc">One line about the dish, in the restaurant's own words.</span><i class="slot__dot" aria-hidden="true"></i></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-fil" aria-labelledby="t-fil" tabindex="0" hidden>
+        <div class="panel__title"><h3>Filipino</h3><span>Sample layout</span></div>
+        <ul class="slots">
+          <li class="slot"><span class="slot__no">01</span><span class="slot__name">Dish name <small>Sample</small></span><span class="slot__desc">One line about the dish, in the restaurant's own words.</span><i class="slot__dot" aria-hidden="true"></i></li>
+          <li class="slot"><span class="slot__no">02</span><span class="slot__name">Dish name <small>Sample</small></span><span class="slot__desc">One line about the dish, in the restaurant's own words.</span><i class="slot__dot" aria-hidden="true"></i></li>
+          <li class="slot"><span class="slot__no">03</span><span class="slot__name">Dish name <small>Sample</small></span><span class="slot__desc">One line about the dish, in the restaurant's own words.</span><i class="slot__dot" aria-hidden="true"></i></li>
+          <li class="slot"><span class="slot__no">04</span><span class="slot__name">Dish name <small>Sample</small></span><span class="slot__desc">One line about the dish, in the restaurant's own words.</span><i class="slot__dot" aria-hidden="true"></i></li>
+        </ul>
+      </div>
+
+      <div class="board__foot">
+        <p>Sample menu layout: the restaurant's own dishes go in these slots. For today's menu, call (046) 413-2748 or (0917) 182 1260.</p>
+        <a class="btn btn--ember btn--sm" href="tel:+63464132748"><svg><use href="#i-phone"/></svg>Ask for today's menu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESERVE (cream) ===== -->
+<section class="sec reserve" id="reserve">
+  <div class="wrap">
+    <div class="res__grid">
+      <div>
+        <p class="eyebrow">Reserve &amp; order ahead</p>
+        <h2 class="h2">Save a table. <em>Order ahead.</em></h2>
+        <p class="lead">Reservations and orders go through the phone. Tap a number below, or build a reservation email in three taps.</p>
+        <blockquote class="quote">
+          <p>"For Reservations or Orders, please call: (046) 413-27-48 or (0917) 182 1260"</p>
+          <cite>As printed by the restaurant</cite>
+        </blockquote>
+      </div>
+
+      <div class="helper js-only" id="helper" aria-labelledby="hTitle">
+        <div class="helper__top">
+          <h3 id="hTitle">Table request</h3>
+          <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+        </div>
+        <p class="sr" id="hStatus" aria-live="polite">Step 1 of 4</p>
+
+        <div class="hpane" data-h="0">
+          <p class="hq">When are you coming?</p>
+          <div class="opts" data-key="part">
+            <button type="button" class="opt opt--tall" aria-pressed="false" data-v="Lunch">Lunch<small>Midday</small></button>
+            <button type="button" class="opt opt--tall" aria-pressed="false" data-v="Afternoon">Afternoon<small>Late lunch, merienda</small></button>
+            <button type="button" class="opt opt--tall" aria-pressed="false" data-v="Dinner">Dinner<small>Dusk and after</small></button>
+          </div>
+        </div>
+        <div class="hpane" data-h="1" hidden>
+          <p class="hq">How many in your party?</p>
+          <div class="size">
+            <div class="stepper">
+              <button type="button" id="minus" aria-label="One fewer person">−</button>
+              <output id="pax" aria-live="polite">2</output>
+              <button type="button" id="plus" aria-label="One more person">+</button>
+            </div>
+            <div class="chairs" id="chairs" aria-hidden="true"></div>
+          </div>
+          <div class="opts" data-key="quick" style="margin-top:16px">
+            <button type="button" class="opt" aria-pressed="false" data-v="2">2</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="4">4</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="6">6</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="10">10</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="15">15+</button>
+          </div>
+        </div>
+        <div class="hpane" data-h="2" hidden>
+          <p class="hq">What's the occasion?</p>
+          <div class="opts" data-key="occ">
+            <button type="button" class="opt" aria-pressed="false" data-v="Just a meal out">Just a meal out</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Birthday">Birthday</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Anniversary">Anniversary</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Family get-together">Family get-together</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Barkada night">Barkada night</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Work lunch or dinner">Work lunch or dinner</button>
+          </div>
+        </div>
+        <div class="hpane" data-h="3" hidden>
+          <p class="hsum" id="hsum"></p>
+          <pre class="msg" id="msg"></pre>
+          <div class="hacts">
+            <a class="btn btn--ink" id="send" href="mailto:reynaldos.smokehouse@gmail.com"><svg><use href="#i-mail"/></svg>Open my email app</a>
+            <a class="btn btn--ghost" style="color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(28,18,12,.3)" href="tel:+63464132748"><svg><use href="#i-phone"/></svg>Call instead</a>
+            <button type="button" class="cp" id="copyMsg">Copy message</button>
+          </div>
+          <p class="hnote">This opens your own email app. Nothing is sent or stored by this page.</p>
+        </div>
+
+        <div class="hnav">
+          <button type="button" class="btn btn--ghost btn--sm" id="hBack" style="color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(28,18,12,.3)" disabled>Back</button>
+          <button type="button" class="btn btn--ember btn--sm" id="hNext" disabled>Next<svg><use href="#i-arrow"/></svg></button>
+          <button type="button" class="btn btn--ghost btn--sm" id="restart" style="color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(28,18,12,.3)" hidden>Start again</button>
+        </div>
+      </div>
+      <div class="helper nojs-only">
+        <h3 style="margin:0;font:400 28px/1 var(--f-d)">Table request</h3>
+        <p>Email us your day, time of day and party size:</p>
+        <p><a class="btn btn--ink" href="mailto:reynaldos.smokehouse@gmail.com?subject=Table%20reservation%20request">Email reynaldos.smokehouse@gmail.com</a></p>
+        <p><a class="btn btn--ember" href="tel:+63464132748">Call (046) 413-2748</a></p>
+      </div>
+    </div>
+    <div class="duo-wrap" id="call">
+      <div class="duo">
+        <a class="ticket" href="tel:+63464132748">
+          <span class="ticket__ic"><svg><use href="#i-phone"/></svg></span>
+          <span><b>Call to reserve</b><span class="ticket__num">(046) 413-2748</span></span>
+          <i>Landline</i>
+        </a>
+        <a class="ticket ticket--b" href="tel:+639171821260">
+          <span class="ticket__ic"><svg><use href="#i-bag"/></svg></span>
+          <span><b>Order ahead by phone</b><span class="ticket__num">(0917) 182 1260</span></span>
+          <i>Mobile</i>
+        </a>
+      </div>
+      <div class="copyrow js-only">
+        <button class="cp" type="button" data-copy="(046) 413-2748" data-label="Copy landline">Copy landline</button>
+        <button class="cp" type="button" data-copy="(0917) 182 1260" data-label="Copy mobile">Copy mobile</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="sec gal-sec" id="gallery">
+  <div class="veil" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Gallery · concept photos</p>
+    <h2 class="h2">Smoke, coals, <em>iron.</em></h2>
+    <div class="gal" id="gal">
+      <button type="button" class="g1" data-i="0" aria-label="Open photo 1: steaks over the coals"><img src="assets/steaks-fire-sm.webp" alt="Concept photo: steaks on a grill over glowing coals" loading="lazy" width="720" height="576"><span>Concept photo.</span></button>
+      <button type="button" class="g2" data-i="1" aria-label="Open photo 2: glowing coals"><img src="assets/coals.webp" alt="Concept photo: glowing charcoal with flames" loading="lazy" width="1200" height="800"><span>Concept photo.</span></button>
+      <button type="button" class="g3" data-i="2" aria-label="Open photo 3: stacked wood"><img src="assets/wood-logs.webp" alt="Concept photo: stacked cut logs" loading="lazy" width="900" height="1125"><span>Concept photo.</span></button>
+      <button type="button" class="g4" data-i="3" aria-label="Open photo 4: a steak on the grill"><img src="assets/grill-tongs.webp" alt="Concept photo: a bone-in steak turned with tongs on a grill" loading="lazy" width="1100" height="733"><span>Concept photo.</span></button>
+      <button type="button" class="g5" data-i="4" aria-label="Open photo 5: sliced smoked meat"><img src="assets/brisket-board.webp" alt="Concept photo: smoked meat sliced on a board" loading="lazy" width="1100" height="688"><span>Concept photo.</span></button>
+      <div class="g6" aria-hidden="true"><span class="g6__in">Reynaldo's <em>Smoke House</em><small>Kaybagal South · Tagaytay</small></span></div>
+    </div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <span class="lb__count" id="lbCount">01 / 05</span>
+  <button type="button" class="lb__btn lb__close" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  <button type="button" class="lb__btn lb__prev" aria-label="Previous photo"><svg><use href="#i-left"/></svg></button>
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap">Concept photo.</figcaption></figure>
+  <button type="button" class="lb__btn lb__next" aria-label="Next photo"><svg><use href="#i-right"/></svg></button>
+</div>
+
+<!-- ===== VISIT ===== -->
+<section class="sec visit dark" id="visit">
+  <div class="veil" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Find us</p>
+    <h2 class="h2">On the <em>Aguinaldo Highway.</em></h2>
+    <div class="visit__grid">
+      <div class="addr">
+        <p class="cap" style="color:var(--ember-2)">Address</p>
+        <address>General Emilio Aguinaldo Highway, Kaybagal South, Tagaytay, 4120 Cavite</address>
+        <div class="sign" aria-hidden="true">
+          <svg viewBox="0 0 520 150">
+            <rect width="520" height="150" rx="12" fill="#1d5a3a"/>
+            <rect x="6" y="6" width="508" height="138" rx="8" fill="none" stroke="#f3e6cf" stroke-width="3"/>
+            <text x="28" y="56" font-family="Albert Sans, sans-serif" font-weight="800" font-size="26" fill="#f3e6cf">AGUINALDO HWY</text>
+            <text x="28" y="98" font-family="Albert Sans, sans-serif" font-weight="600" font-size="22" fill="#f3e6cf" fill-opacity=".85">Kaybagal South · Tagaytay</text>
+            <path d="M440 75h50m-18-18 18 18-18 18" stroke="#f3e6cf" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p style="margin:10px 0 0;font-size:12px">Road-sign graphic: illustration.</p>
+        <div class="acts">
+          <a class="btn btn--ember" href="https://www.google.com/maps/search/?api=1&amp;query=Reynaldo%27s%20Smoke%20House%2C%20Tagaytay" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Get directions</a>
+          <button class="cp js-only" type="button" id="copyAddr" data-copy="General Emilio Aguinaldo Highway, Kaybagal South, Tagaytay, 4120 Cavite" data-label="Copy address">Copy address</button>
+        </div>
+      </div>
+      <div class="map" id="map">
+        <div class="map__ph">
+          <svg class="grid" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g stroke="#f3e6cf" stroke-opacity=".07" fill="none">
+              <path d="M0 60h600M0 140h600M0 220h600M0 300h600M0 380h600M80 0v440M200 0v440M320 0v440M440 0v440M560 0v440"/></g>
+            <path d="M-20 330 C 120 300, 220 260, 300 220 S 480 120, 640 90" stroke="#f26b21" stroke-opacity=".55" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M-20 330 C 120 300, 220 260, 300 220 S 480 120, 640 90" stroke="#100c0a" stroke-width="2" stroke-dasharray="12 12" fill="none"/>
+          </svg>
+          <svg width="44" height="44" style="color:var(--ember)" aria-hidden="true"><use href="#i-pin"/></svg>
+          <button class="btn btn--ember js-only" type="button" id="showMap">Show map</button>
+          <p class="js-only">Loads Google Maps only when you tap. Pin: "Reynaldo's Smoke House", Tagaytay.</p>
+          <p class="nojs-only"><a href="https://www.google.com/maps/search/?api=1&amp;query=Reynaldo%27s%20Smoke%20House%2C%20Tagaytay" style="color:#ffa43b">Open in Google Maps</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div class="faq__grid">
+      <div>
+        <p class="eyebrow">Good to know</p>
+        <h2 class="h2">Before you <em>drive up.</em></h2>
+        <p class="lead" style="margin-top:20px">Anything not here? Call (046) 413-2748 or (0917) 182 1260.</p>
+      </div>
+      <div>
+        <details><summary>Do you take reservations?<i aria-hidden="true"></i></summary><div class="ans">Yes. Call (046) 413-2748 or (0917) 182 1260, or use the <a href="#reserve">table request</a> to send us an email.</div></details>
+        <details><summary>Can I order ahead?<i aria-hidden="true"></i></summary><div class="ans">Yes, orders are taken by phone: (046) 413-2748 or (0917) 182 1260.</div></details>
+        <details><summary>What kind of food do you serve?<i aria-hidden="true"></i></summary><div class="ans">Smoked meats and steaks, with western and Filipino dishes. Call us for today's menu.</div></details>
+        <details><summary>Where exactly are you?<i aria-hidden="true"></i></summary><div class="ans">General Emilio Aguinaldo Highway, Kaybagal South, Tagaytay, 4120 Cavite. <a href="#visit">See the map</a>.</div></details>
+        <details><summary>What time are you open?<i aria-hidden="true"></i></summary><div class="ans">Please call (046) 413-2748 before you drive up and we'll tell you.</div></details>
+        <details><summary>Is there parking?<i aria-hidden="true"></i></summary><div class="ans">Ask us when you call: (046) 413-2748.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="sec contact dark" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <p class="contact__big">Call, email, <em>come in.</em></p>
+    <div class="cgrid">
+      <div class="ccard">
+        <span class="cap">Landline · reservations &amp; orders</span>
+        <a class="v" href="tel:+63464132748">(046) 413-2748</a>
+        <div class="copyrow js-only"><button class="cp" type="button" data-copy="(046) 413-2748" data-label="Copy">Copy</button></div>
+      </div>
+      <div class="ccard">
+        <span class="cap">Mobile · reservations &amp; orders</span>
+        <a class="v" href="tel:+639171821260">(0917) 182 1260</a>
+        <div class="copyrow js-only"><button class="cp" type="button" data-copy="(0917) 182 1260" data-label="Copy">Copy</button></div>
+      </div>
+      <div class="ccard">
+        <span class="cap">Email</span>
+        <a class="v" href="mailto:reynaldos.smokehouse@gmail.com">reynaldos.smokehouse@gmail.com</a>
+        <div class="copyrow js-only"><button class="cp" type="button" data-copy="reynaldos.smokehouse@gmail.com" data-label="Copy">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top"><svg aria-hidden="true" style="color:#f3e6cf"><use href="#i-mark"/></svg><span><b>REYNALDO'S</b><small>Smoke House · Kaybagal South, Tagaytay</small></span></a>
+      <nav aria-label="Footer"><a href="#fire">On the fire</a><a href="#menu">Menu board</a><a href="#reserve">Reserve</a><a href="#gallery">Gallery</a><a href="#visit">Find us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+    </div>
+    <div class="foot__legal">
+      <strong>Concept redesign by Jeig Torio · not the business's official website</strong>
+      <span>Photos are stock concept placeholders, not the restaurant's food, kitchen or dining room. The 3D smoker, the smoker drawing and the road sign are illustrations.</span>
+      <span>The menu board is a sample layout; dishes are added by the restaurant.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="gauge js-only" href="#top" id="gauge" aria-label="Back to top">
+  <svg viewBox="0 0 62 62" aria-hidden="true">
+    <circle cx="31" cy="34" r="22" fill="none" stroke="rgba(243,230,207,.15)" stroke-width="4" stroke-dasharray="104 200" transform="rotate(135 31 34)"/>
+    <circle id="garc" cx="31" cy="34" r="22" fill="none" stroke="#f26b21" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 200" transform="rotate(135 31 34)"/>
+    <g class="needle" id="gneedle"><path d="M31 34 L31 16" stroke="#f3e6cf" stroke-width="2.4" stroke-linecap="round"/></g>
+    <circle cx="31" cy="34" r="3.5" fill="#f3e6cf"/>
+    <text x="31" y="54" text-anchor="middle" font-family="Albert Sans, sans-serif" font-weight="800" font-size="7" letter-spacing="1" fill="rgba(243,230,207,.6)">HEAT</text>
+  </svg>
+</a>
+
+<nav class="cbar" aria-label="Quick contact">
+  <a class="hot" href="tel:+63464132748"><svg><use href="#i-phone"/></svg>Call</a>
+  <a href="tel:+639171821260"><svg><use href="#i-bag"/></svg>Order</a>
+  <a href="#reserve"><svg><use href="#i-table"/></svg>Reserve</a>
+</nav>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement, RM=root.classList.contains('rm');
+const EMAIL='reynaldos.smokehouse@gmail.com';
+requestAnimationFrame(()=>root.classList.add('loaded'));
+
+/* nav, progress, gauge, pit progress, veils */
+const nav=$('#nav'),prog=$('.prog'),gauge=$('#gauge'),garc=$('#garc'),gneedle=$('#gneedle');
+const pit=$('#top'),chapItems=$$('.chap__item'),chapDots=$$('.chap__dots button'),cue=$('.scrollcue');
+const veils=$$('.veil');
+window.__pit={p:0,step:0};
+let ticking=false;
+function onScroll(){
+  ticking=false;
+  const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
+  const t=H>0?Math.min(1,y/H):0;
+  prog.style.transform=`scaleX(${t})`;
+  nav.classList.toggle('is-solid',y>40);
+  gauge.classList.toggle('on',y>innerHeight*.6);
+  garc.setAttribute('stroke-dasharray',`${(104*t).toFixed(1)} 200`);
+  gneedle.style.transform=`rotate(${-135+270*t*.39}deg)`;
+  // pit
+  const r=pit.getBoundingClientRect(),span=r.height-innerHeight;
+  const p=RM?1:Math.max(0,Math.min(1,span>0?-r.top/span:0));
+  window.__pit.p=p;
+  const step=p<.34?0:p<.68?1:2;
+  if(step!==window.__pit.step||!chapItems[step].classList.contains('on')){
+    window.__pit.step=step;
+    chapItems.forEach((li,i)=>li.classList.toggle('on',i===step));
+    chapDots.forEach((b,i)=>b.classList.toggle('on',i===step));
+  }
+  if(cue)cue.style.opacity=p>.05?0:1;
+  // smoke veils thin out as each section arrives
+  if(!RM){
+    const vh=innerHeight;
+    for(const v of veils){
+      const s=v.parentElement.getBoundingClientRect();
+      const k=Math.max(0,Math.min(1,(vh*.98-s.top)/(vh*.6)));
+      if(v._done)continue;if(k>=1){v._done=1;v.style.opacity=0;v.style.visibility='hidden';continue}
+      v.style.opacity=(.9*(1-k)).toFixed(3);
+      v.style.transform=`translate3d(${(k*-4).toFixed(2)}%,${(-k*22).toFixed(2)}%,0) scale(${1+k*.25})`;
+    }
+  }
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);
+chapDots.forEach(b=>b.addEventListener('click',()=>{
+  const i=+b.dataset.go,span=pit.offsetHeight-innerHeight;
+  scrollTo({top:pit.offsetTop+span*[.12,.5,.88][i],behavior:RM?'auto':'smooth'});
+}));
+
+/* smoke texture for the veils */
+if(!RM){
+  const T=512,big=document.createElement('canvas');big.width=big.height=T*3;const x=big.getContext('2d');
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  x.filter='blur(16px)';
+  for(let i=0;i<110;i++){
+    const px=rnd()*T,py=rnd()*T,r=40+rnd()*130,a=.05+rnd()*.12;
+    for(let dx=0;dx<3;dx++)for(let dy=0;dy<3;dy++){
+      const cx=px+dx*T,cy=py+dy*T,g=x.createRadialGradient(cx,cy,0,cx,cy,r);
+      g.addColorStop(0,`rgba(210,196,178,${a})`);g.addColorStop(1,'rgba(210,196,178,0)');
+      x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2);
+    }
+  }
+  const c=document.createElement('canvas');c.width=c.height=T;c.getContext('2d').drawImage(big,T,T,T,T,0,0,T,T);
+  const url=c.toDataURL('image/png');
+  veils.forEach(v=>v.style.backgroundImage=`url(${url})`);
+}
+onScroll();
+
+/* burger */
+const burger=$('.burger');
+burger.addEventListener('click',()=>{const o=root.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu')});
+$$('.sheet a').forEach(a=>a.addEventListener('click',()=>{root.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('menu-open')){root.classList.remove('menu-open');burger.setAttribute('aria-expanded','false');burger.focus()}});
+addEventListener('resize',()=>{if(innerWidth>1060)root.classList.remove('menu-open')});
+
+/* copy buttons */
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(()=>fallback(t));
+  fallback(t);return Promise.resolve();
+}
+function fallback(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+function flash(b,label){b.textContent='Copied';b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=label;b.classList.remove('ok')},1800)}
+$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{copyText(b.dataset.copy);flash(b,b.dataset.label||'Copy')}));
+
+/* menu board tabs */
+const tabs=$$('.tab');
+function selTab(t,focus){
+  tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on});
+  if(focus)t.focus();
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>selTab(t));
+  t.addEventListener('keydown',e=>{
+    let j=null;if(e.key==='ArrowRight')j=(i+1)%tabs.length;if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;if(e.key==='Home')j=0;if(e.key==='End')j=tabs.length-1;
+    if(j!==null){e.preventDefault();selTab(tabs[j],true)}
+  });
+});
+
+/* reservation helper */
+const st={part:null,pax:2,occ:null,step:0};
+const panes=$$('.hpane'),bars=$$('.steps span'),hNext=$('#hNext'),hBack=$('#hBack'),restart=$('#restart');
+const paxEl=$('#pax'),chairs=$('#chairs');
+function drawPax(){paxEl.textContent=st.pax>=15&&st.paxPlus?'15+':st.pax;chairs.innerHTML='<i></i>'.repeat(Math.min(st.pax,20));
+  $$('.opts[data-key=quick] .opt').forEach(o=>o.setAttribute('aria-pressed',String(+o.dataset.v===st.pax&&(o.dataset.v!=='15'||st.paxPlus))))}
+function paxText(){return st.paxPlus?'15 or more people':st.pax===1?'1 person':st.pax+' people'}
+function can(){return st.step===0?!!st.part:st.step===1?st.pax>0:st.step===2?!!st.occ:true}
+function go(n){
+  st.step=n;panes.forEach(p=>p.hidden=+p.dataset.h!==n);
+  bars.forEach((b,i)=>b.classList.toggle('on',i<=n));
+  hBack.disabled=n===0;hNext.hidden=n===3;restart.hidden=n!==3;hNext.disabled=!can();
+  $('#hStatus').textContent=`Step ${n+1} of 4`;
+  if(n===3)compose();
+}
+$$('.opts[data-key=part] .opt,.opts[data-key=occ] .opt').forEach(o=>o.addEventListener('click',()=>{
+  const k=o.parentElement.dataset.key;st[k]=o.dataset.v;
+  $$('.opt',o.parentElement).forEach(x=>x.setAttribute('aria-pressed',x===o));hNext.disabled=!can();
+}));
+$$('.opts[data-key=quick] .opt').forEach(o=>o.addEventListener('click',()=>{st.pax=+o.dataset.v;st.paxPlus=o.dataset.v==='15';drawPax();hNext.disabled=!can()}));
+$('#minus').addEventListener('click',()=>{st.paxPlus=false;st.pax=Math.max(1,st.pax-1);drawPax()});
+$('#plus').addEventListener('click',()=>{st.paxPlus=false;st.pax=Math.min(40,st.pax+1);drawPax()});
+hNext.addEventListener('click',()=>{if(can())go(st.step+1)});
+hBack.addEventListener('click',()=>go(Math.max(0,st.step-1)));
+restart.addEventListener('click',()=>{st.part=null;st.occ=null;st.pax=2;st.paxPlus=false;$$('#helper .opt').forEach(x=>x.setAttribute('aria-pressed','false'));drawPax();go(0)});
+let composed='';
+function compose(){
+  const subj=`Table reservation request: ${st.part}, ${paxText()} (${st.occ})`;
+  composed=`Hi Reynaldo's Smoke House,
+
+I'd like to reserve a table.
+
+Time of day: ${st.part}
+Party size: ${paxText()}
+Occasion: ${st.occ}
+Date: [please add your date]
+Name: [your name]
+Contact number: [your number]
+
+Please let me know if a table is free. Thank you!`;
+  $('#hsum').textContent=`${st.part} · ${paxText()} · ${st.occ}`;
+  $('#msg').textContent=`To: ${EMAIL}\nSubject: ${subj}\n\n${composed}`;
+  $('#send').href=`mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(composed)}`;
+}
+$('#copyMsg').addEventListener('click',e=>{copyText($('#msg').textContent);flash(e.currentTarget,'Copy message')});
+drawPax();go(0);
+
+/* gallery lightbox */
+const lb=$('#lb'),lbImg=$('#lbImg'),lbCount=$('#lbCount'),gBtns=$$('#gal button');
+const G=[['assets/steaks-fire.webp','Steaks over the coals'],['assets/coals.webp','Glowing charcoal'],['assets/wood-logs.webp','Stacked wood'],['assets/grill-tongs.webp','A steak turned on the grill'],['assets/brisket-board.webp','Smoked meat on the board']];
+let gi=0,lastFocus=null;
+function show(i){gi=(i+G.length)%G.length;lbImg.src=G[gi][0];lbImg.alt='Concept photo: '+G[gi][1].toLowerCase();lbCount.textContent=String(gi+1).padStart(2,'0')+' / 05'}
+function openLb(i){lastFocus=document.activeElement;show(i);lb.classList.add('is-open');document.body.style.overflow='hidden';$('.lb__close').focus()}
+function closeLb(){lb.classList.remove('is-open');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
+gBtns.forEach(b=>b.addEventListener('click',()=>openLb(+b.dataset.i)));
+$('.lb__close').addEventListener('click',closeLb);$('.lb__prev').addEventListener('click',()=>show(gi-1));$('.lb__next').addEventListener('click',()=>show(gi+1));
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('is-open'))return;
+  if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')show(gi+1);if(e.key==='ArrowLeft')show(gi-1);
+  if(e.key==='Tab'){const f=$$('.lb__btn');const a=f.indexOf(document.activeElement);e.preventDefault();f[(a+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+let tx=null;lb.addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(gi+(d<0?1:-1));tx=null});
+
+/* map */
+$('#showMap').addEventListener('click',()=>{
+  const q=encodeURIComponent("Reynaldo's Smoke House, Tagaytay").replace(/'/g,'%27');
+  const f=document.createElement('iframe');f.title="Map: Reynaldo's Smoke House, Tagaytay";f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';
+  f.src=`https://www.google.com/maps?q=${q}&output=embed`;$('#map').appendChild(f);$('.map__ph').style.display='none';
+});
+})();
+</script>
+
+<script type="module">
+if(!document.documentElement.classList.contains('rm')){
+  const canvas=document.getElementById('pit3d');
+  const ok=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+  if(ok) import('three').then(T=>import('three/addons/environments/RoomEnvironment.js').then(m=>start(T,m.RoomEnvironment))).catch(()=>{});
+  function start(THREE,RoomEnvironment){
+    const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    const scene=new THREE.Scene();
+    scene.background=new THREE.Color(0x110c0a);
+    scene.fog=new THREE.Fog(0x110c0a,9,24);
+    const pm=new THREE.PMREMGenerator(renderer);
+    scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+    scene.environmentIntensity=.22;
+    const cam=new THREE.PerspectiveCamera(34,1,.1,60);
+
+    /* lights */
+    const hemi=new THREE.HemisphereLight(0x5a6684,0x1a0e08,.7);scene.add(hemi);
+    const rim=new THREE.DirectionalLight(0xffb27a,2.4);rim.position.set(4,6,-5);scene.add(rim);
+    const key=new THREE.DirectionalLight(0x9fb0d8,.55);key.position.set(-3,5,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+    Object.assign(key.shadow.camera,{left:-5,right:5,top:5,bottom:-3});scene.add(key);
+    const fireL=new THREE.PointLight(0xff7a2a,6,9,1.6);fireL.position.set(-2.25,.75,1.2);scene.add(fireL);
+    const ground=new THREE.PointLight(0xff5a1a,3,6,2);ground.position.set(-2.25,.2,.4);scene.add(ground);
+
+    /* materials */
+    const steel=new THREE.MeshStandardMaterial({color:0x26201c,roughness:.55,metalness:.75});
+    const steelHi=new THREE.MeshStandardMaterial({color:0x2a2420,roughness:.45,metalness:.85});
+    const soot=new THREE.MeshStandardMaterial({color:0x0e0b0a,roughness:.9,metalness:.3});
+    const brass=new THREE.MeshStandardMaterial({color:0xb88a4a,roughness:.35,metalness:1});
+    const glowMat=new THREE.MeshBasicMaterial({color:new THREE.Color(1,.42,.1),toneMapped:false});
+    const bark=new THREE.MeshStandardMaterial({color:0x4a2f1e,roughness:.95});
+    const endgrain=new THREE.MeshStandardMaterial({color:0x6e4a2e,roughness:.9});
+    const pit=new THREE.Group();scene.add(pit);
+    const add=(g,m,x,y,z,o={})=>{const me=new THREE.Mesh(g,m);me.position.set(x,y,z);if(o.rx)me.rotation.x=o.rx;if(o.ry)me.rotation.y=o.ry;if(o.rz)me.rotation.z=o.rz;me.castShadow=true;me.receiveShadow=true;pit.add(me);return me};
+
+    // cooking chamber
+    const CH_Y=1.55,R=.78,L=3.3;
+    add(new THREE.CylinderGeometry(R,R,L,64,1,false),steel,0,CH_Y,0,{rz:Math.PI/2});
+    add(new THREE.CylinderGeometry(R+.025,R+.025,.06,64),steelHi,-L/2,CH_Y,0,{rz:Math.PI/2});
+    add(new THREE.CylinderGeometry(R+.025,R+.025,.06,64),steelHi,L/2,CH_Y,0,{rz:Math.PI/2});
+    // lid seam (front)
+    add(new THREE.BoxGeometry(L-.1,.025,.02),steelHi,0,CH_Y+.05,R+.004);
+    // hinges back
+    add(new THREE.BoxGeometry(.12,.08,.06),steelHi,-.9,CH_Y+.08,-R-.01);add(new THREE.BoxGeometry(.12,.08,.06),steelHi,.9,CH_Y+.08,-R-.01);
+    // lid handle
+    add(new THREE.CylinderGeometry(.035,.035,1.5,16),new THREE.MeshStandardMaterial({color:0x5b3a24,roughness:.7}),0,CH_Y+.42,R+.2,{rz:Math.PI/2});
+    add(new THREE.CylinderGeometry(.025,.025,.3,10),steelHi,-.68,CH_Y+.38,R+.06,{rx:Math.PI/2.6});
+    add(new THREE.CylinderGeometry(.025,.025,.3,10),steelHi,.68,CH_Y+.38,R+.06,{rx:Math.PI/2.6});
+    // thermometer
+    const th=add(new THREE.CylinderGeometry(.14,.14,.05,32),brass,1.05,CH_Y+.55,R-.18,{rx:Math.PI/2-.75});
+    const face=new THREE.Mesh(new THREE.CircleGeometry(.115,32),new THREE.MeshBasicMaterial({color:0xe9dcc4}));face.position.set(0,.03,0);face.rotation.x=-Math.PI/2;th.add(face);
+    const needle=new THREE.Mesh(new THREE.BoxGeometry(.012,.09,.004),new THREE.MeshBasicMaterial({color:0xc4380f}));needle.position.set(0,.034,0);needle.rotation.x=-Math.PI/2;
+    const nPivot=new THREE.Group();nPivot.position.set(0,0,0);nPivot.add(needle);needle.position.set(0,.034,-.04);th.add(nPivot);
+    // chimney (stack) on the far end
+    const SX=1.25,STK_H=1.6;
+    add(new THREE.CylinderGeometry(.16,.16,STK_H,32),steel,SX,CH_Y+R*.6+STK_H/2,0);
+    add(new THREE.CylinderGeometry(.2,.2,.07,32),steelHi,SX,CH_Y+R*.6+STK_H,0);
+    add(new THREE.CylinderGeometry(.2,.2,.05,32),steelHi,SX,CH_Y+R*.82,0);
+    const STACK_TOP=new THREE.Vector3(SX,CH_Y+R*.6+STK_H+.06,0);
+    // firebox
+    const FX=-L/2-.62,FY=1.0,FS=1.2;
+    add(new THREE.BoxGeometry(FS,FS,FS),steel,FX,FY,0);
+    add(new THREE.BoxGeometry(FS+.04,.06,FS+.04),steelHi,FX,FY+FS/2+.02,0);
+    // firebox door with inner glow
+    add(new THREE.BoxGeometry(.86,.78,.04),steelHi,FX,FY+.02,FS/2+.02);
+    const vent=add(new THREE.PlaneGeometry(.62,.13),glowMat,FX,FY-.26,FS/2+.045);
+    vent.castShadow=false;
+    const ventSlats=[];for(let i=0;i<5;i++){ventSlats.push(add(new THREE.BoxGeometry(.035,.15,.02),soot,FX-.24+i*.12,FY-.26,FS/2+.05))}
+    add(new THREE.CylinderGeometry(.025,.025,.36,10),new THREE.MeshStandardMaterial({color:0x5b3a24,roughness:.7}),FX+.3,FY+.12,FS/2+.13);
+    add(new THREE.BoxGeometry(.04,.04,.1),steelHi,FX+.3,FY+.27,FS/2+.08);add(new THREE.BoxGeometry(.04,.04,.1),steelHi,FX+.3,FY-.03,FS/2+.08);
+    // side vent glow (top crack)
+    const crack=add(new THREE.PlaneGeometry(.9,.025),glowMat,FX,FY+FS/2-.04,FS/2+.005);crack.castShadow=false;
+    // legs + shelf + wheels
+    const legG=new THREE.CylinderGeometry(.045,.045,1.2,12);
+    for(const [x,z] of [[-1.35,.55],[-1.35,-.55],[1.35,.55],[1.35,-.55]])add(legG,steel,x,.6,z);
+    for(const [x,z] of [[FX-.5,.5],[FX-.5,-.5]])add(new THREE.CylinderGeometry(.045,.045,.4,12),steel,x,.2,z);
+    add(new THREE.BoxGeometry(2.8,.04,1.05),steel,0,.42,0);
+    for(const z of [.62,-.62]){const w=add(new THREE.TorusGeometry(.2,.06,12,32),soot,1.35,.2,z);add(new THREE.CylinderGeometry(.06,.06,.08,12),steelHi,1.35,.2,z,{rx:Math.PI/2})}
+    // wood on the shelf
+    const logG=new THREE.CylinderGeometry(.11,.12,.9,14);
+    const logs=[[-.6,.56,.1],[-.36,.56,.06],[-.12,.56,.12],[-.48,.76,.08],[-.24,.76,.1]];
+    for(const [x,y,z] of logs){const l=add(logG,bark,x,y,z,{rx:Math.PI/2,rz:.08*(x+.3)});
+      const cap=new THREE.Mesh(new THREE.CircleGeometry(.108,14),endgrain);cap.position.y=.451;cap.rotation.x=-Math.PI/2;l.add(cap)}
+    // ground
+    const gTexC=document.createElement('canvas');gTexC.width=gTexC.height=256;const gx=gTexC.getContext('2d');
+    const gg=gx.createRadialGradient(128,128,0,128,128,128);gg.addColorStop(0,'rgba(255,120,40,1)');gg.addColorStop(.35,'rgba(255,80,20,.35)');gg.addColorStop(1,'rgba(255,60,10,0)');gx.fillStyle=gg;gx.fillRect(0,0,256,256);
+    const floor=new THREE.Mesh(new THREE.CircleGeometry(14,64),new THREE.MeshStandardMaterial({color:0x17100c,roughness:1}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+    const pool=new THREE.Mesh(new THREE.PlaneGeometry(4.5,3.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gTexC),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+    pool.rotation.x=-Math.PI/2;pool.position.set(FX+.2,.01,.9);scene.add(pool);
+    // fallen coals near firebox
+    const coalG=new THREE.DodecahedronGeometry(.05,0);const coalM=new THREE.MeshBasicMaterial({color:new THREE.Color(1,.35,.08)});
+    const coals=new THREE.InstancedMesh(coalG,coalM,14);const dm=new THREE.Object3D();
+    for(let i=0;i<14;i++){dm.position.set(FX-.3+Math.random()*.9,.03,FS/2+.15+Math.random()*.5);dm.rotation.set(Math.random()*3,Math.random()*3,0);dm.scale.setScalar(.6+Math.random()*.9);dm.updateMatrix();coals.setMatrixAt(i,dm.matrix)}
+
+    /* soft round sprite */
+    const sC=document.createElement('canvas');sC.width=sC.height=128;const sx=sC.getContext('2d');
+    for(let i=0;i<14;i++){const px=40+Math.random()*48,py=40+Math.random()*48,r=22+Math.random()*26;const g=sx.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(1,'rgba(255,255,255,0)');sx.fillStyle=g;sx.fillRect(0,0,128,128)}
+    const smokeTex=new THREE.CanvasTexture(sC);
+
+    /* smoke */
+    const NS=190,sSeed=new Float32Array(NS),sPos=new Float32Array(NS*3);
+    for(let i=0;i<NS;i++)sSeed[i]=Math.random();
+    const sGeo=new THREE.BufferGeometry();sGeo.setAttribute('position',new THREE.BufferAttribute(sPos,3));sGeo.setAttribute('aSeed',new THREE.BufferAttribute(sSeed,1));
+    const sMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+      uniforms:{uTime:{value:0},uOrigin:{value:STACK_TOP},uThin:{value:0},uPx:{value:renderer.getPixelRatio()},uTex:{value:smokeTex},uH:{value:800}},
+      vertexShader:`attribute float aSeed;uniform float uTime,uThin,uPx,uH;uniform vec3 uOrigin;varying float vA;varying float vAge;varying float vRot;
+      void main(){float sp=.075+aSeed*.03;float age=fract(uTime*sp+aSeed);vAge=age;
+        vec3 p=uOrigin;p.y+=age*4.6;p.x+=age*age*3.2+sin(uTime*.6+aSeed*20.)*.3*age;p.z+=sin(aSeed*91.)*.6*age;
+        vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+        float size=mix(.9,5.2,age)*(1.-uThin*.2);gl_PointSize=size*uH*.62/-mv.z;
+        vA=smoothstep(0.,.1,age)*(1.-smoothstep(.35,1.,age))*mix(.42,.2,uThin);vRot=aSeed*6.28+uTime*.1;}`,
+      fragmentShader:`uniform sampler2D uTex;uniform float uThin;varying float vA;varying float vAge;varying float vRot;
+      void main(){vec2 c=gl_PointCoord-.5;float s=sin(vRot),co=cos(vRot);c=mat2(co,-s,s,co)*c;vec4 t=texture2D(uTex,c+.5);
+        vec3 warm=vec3(.62,.56,.5),cool=vec3(.5,.54,.6);vec3 col=mix(warm,cool,uThin)*mix(1.25,.8,vAge);
+        float a=t.a*vA*1.6;if(a<.004)discard;gl_FragColor=vec4(col,a);}`});
+    const smoke=new THREE.Points(sGeo,sMat);smoke.frustumCulled=false;scene.add(smoke);
+    // a little leak of smoke from the firebox lid
+    const NL=18,lSeed=new Float32Array(NL),lPos=new Float32Array(NL*3);for(let i=0;i<NL;i++)lSeed[i]=Math.random();
+    const lGeo=new THREE.BufferGeometry();lGeo.setAttribute('position',new THREE.BufferAttribute(lPos,3));lGeo.setAttribute('aSeed',new THREE.BufferAttribute(lSeed,1));
+    const lMat=sMat.clone();lMat.uniforms=THREE.UniformsUtils.clone(sMat.uniforms);lMat.uniforms.uTex.value=smokeTex;lMat.uniforms.uOrigin.value=new THREE.Vector3(FX,FY+FS/2+.05,0);
+    const leak=new THREE.Points(lGeo,lMat);leak.frustumCulled=false;leak.scale.set(1,1,1);scene.add(leak);
+
+    /* embers */
+    const NE=180,eSeed=new Float32Array(NE),ePos=new Float32Array(NE*3),eSrc=new Float32Array(NE);
+    for(let i=0;i<NE;i++){eSeed[i]=Math.random();eSrc[i]=i%3===0?1:0}
+    const eGeo=new THREE.BufferGeometry();eGeo.setAttribute('position',new THREE.BufferAttribute(ePos,3));eGeo.setAttribute('aSeed',new THREE.BufferAttribute(eSeed,1));eGeo.setAttribute('aSrc',new THREE.BufferAttribute(eSrc,1));
+    const eMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+      uniforms:{uTime:{value:0},uGlow:{value:0},uA:{value:new THREE.Vector3(FX,FY+FS/2,0)},uB:{value:STACK_TOP},uH:{value:800}},
+      vertexShader:`attribute float aSeed,aSrc;uniform float uTime,uGlow,uH;uniform vec3 uA,uB;varying float vA;varying float vHot;
+      void main(){float sp=.18+aSeed*.22;float age=fract(uTime*sp+aSeed*7.13);vec3 o=mix(uA,uB,aSrc);
+        vec3 p=o+vec3((fract(aSeed*13.7)-.5)*mix(.8,.3,aSrc),0.,(fract(aSeed*7.3)-.5)*.6);
+        p.y+=age*mix(2.6,3.4,aSrc);p.x+=sin(uTime*1.7+aSeed*40.)*.22*age+age*mix(.6,1.4,aSrc);p.z+=cos(uTime*1.3+aSeed*30.)*.18*age;
+        vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+        float on=step(aSeed,.25+uGlow*.75);
+        float tw=.6+.4*sin(uTime*14.+aSeed*60.);
+        gl_PointSize=(2.+aSeed*3.5)*(1.+uGlow*.6)*min(uH,1100.)/700.*tw*on;
+        vA=(1.-age)*smoothstep(0.,.06,age)*on*(.45+uGlow*.75);vHot=1.-age;}`,
+      fragmentShader:`varying float vA;varying float vHot;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,d)*vA;if(a<.01)discard;
+        vec3 col=mix(vec3(1.,.32,.05),vec3(1.,.82,.45),vHot*vHot);gl_FragColor=vec4(col*1.6,a);}`});
+    const embers=new THREE.Points(eGeo,eMat);embers.frustumCulled=false;scene.add(embers);
+
+    /* framing */
+    let W=1,H=1,mobile=false;
+    function size(){
+      const r=canvas.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);mobile=W<760;
+      renderer.setSize(W,H,false);cam.aspect=W/H;
+      cam.fov=mobile?62:34;scene.fog.far=mobile?34:26;
+      if(mobile)cam.setViewOffset(W,H,0,-H*.1,W,H);else cam.setViewOffset(W,H,-W*.17,H*.02,W,H);
+      cam.updateProjectionMatrix();
+      sMat.uniforms.uH.value=lMat.uniforms.uH.value=eMat.uniforms.uH.value=H*renderer.getPixelRatio();
+    }
+    size();addEventListener('resize',size);
+    const look=new THREE.Vector3();
+    let mx=0,my=0,smx=0,smy=0;
+    addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+
+    /* loop */
+    let running=false,visible=true,raf=0,last=performance.now(),t0=0,sp=0;
+    const clock=()=>{};
+    function frame(now){
+      raf=requestAnimationFrame(frame);
+      const dt=Math.min(.05,(now-last)/1000);last=now;t0+=dt;
+      const p=window.__pit?window.__pit.p:0;sp+=(p-sp)*Math.min(1,dt*4);
+      smx+=(mx-smx)*dt*2;smy+=(my-smy)*dt*2;
+      // camera path: wide dusk view -> low by the firebox -> pulled back with the stack
+      const a=Math.min(1,sp/.5),b=Math.max(0,(sp-.5)/.5);
+      const ease=x=>x*x*(3-2*x);
+      const ea=ease(a),eb=ease(b);
+      const dist=mobile?1.08:.88;
+      const P0=new THREE.Vector3(3.4,3.2,10.8).multiplyScalar(dist),P1=new THREE.Vector3(-1.6,1.9,7.6).multiplyScalar(dist),P2=new THREE.Vector3(5.6,3.4,10.2).multiplyScalar(dist);
+      const L0=new THREE.Vector3(-.2,2.2,0),L1=new THREE.Vector3(-1.5,1.6,0),L2=new THREE.Vector3(.3,2.7,0);
+      const cp=P0.clone().lerp(P1,ea).lerp(P2,eb);look.copy(L0).lerp(L1,ea).lerp(L2,eb);
+      
+      if(mobile)look.x-=.55;
+      cam.position.set(cp.x+smx*.8,cp.y-smy*.4,cp.z);cam.lookAt(look);
+      // heat: rises with scroll
+      const heat=.25+sp*.75,fl=.85+.15*Math.sin(t0*9.)*Math.sin(t0*3.7+1.)+.05*Math.sin(t0*23.);
+      glowMat.color.setRGB(.75+heat*.5*fl,.2+heat*.32*fl,.03+heat*.05);
+            fireL.intensity=(3+heat*16)*fl;ground.intensity=(1.5+heat*7)*fl;
+      pool.material.opacity=.25+heat*.75*fl;
+      eMat.uniforms.uGlow.value=sp;eMat.uniforms.uTime.value=t0;
+      sMat.uniforms.uTime.value=t0;sMat.uniforms.uThin.value=sp;lMat.uniforms.uTime.value=t0*1.3+3.;lMat.uniforms.uThin.value=1.;
+      nPivot.rotation.y=-1.6+sp*2.6;
+      hemi.intensity=.8-sp*.25;rim.intensity=2.4-sp*.7;
+      renderer.render(scene,cam);
+    }
+    function play(){if(running)return;running=true;last=performance.now();raf=requestAnimationFrame(frame)}
+    function stop(){running=false;cancelAnimationFrame(raf)}
+    new IntersectionObserver(es=>{visible=es[0].isIntersecting;visible&&!document.hidden?play():stop()},{rootMargin:'80px'}).observe(canvas);
+    document.addEventListener('visibilitychange',()=>{document.hidden?stop():visible&&play()});
+    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();document.documentElement.classList.remove('is-3d')});
+    renderer.compile(scene,cam);
+    play();
+    document.documentElement.classList.add('is-3d');
+    window.__3d={renderer,scene};
+  }
+}
+</script>
+</body>
+</html>
